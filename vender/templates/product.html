@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Upload Product</title>
+  <style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 40px;
+    text-align: center;
+  }
+
+  nav {
+    background-color: #333;
+    padding: 10px;
+    margin-bottom: 30px;
+  }
+
+  nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+  }
+
+  nav a:hover {
+    text-decoration: underline;
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 30px;
+  }
+
+  form {
+    background-color: white;
+    padding: 25px;
+    max-width: 600px;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: left;
+  }
+
+  label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: #555;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="file"],
+  textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  textarea {
+    resize: vertical;
+    height: 80px;
+  }
+
+  input[type="checkbox"] {
+    margin-top: 10px;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #218838;
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <a href="/">Visit</a>
+    <a href="/vender/">Vender</a>
+    <a href="/adminpanel/">Admin</a>
+  </nav>
+  <h2>Upload Product</h2>
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <label>Name:</label><br>
+    <input type="text" name="name"><br><br>
+
+    <label>Description:</label><br>
+    <textarea name="description"></textarea><br><br>
+
+    <label>Image:</label><br>
+    <input type="file" name="image"><br><br>
+
+    <label>Quantity:</label><br>
+    <input type="number" name="quantity"><br><br>
+
+    <label>Available:</label>
+    <input type="checkbox" name="available"><br><br>
+
+    <label>Price:</label><br>
+    <input type="text" name="price"><br><br>
+
+    <button type="submit">Upload</button>
+  </form>
+</body>
+</html>

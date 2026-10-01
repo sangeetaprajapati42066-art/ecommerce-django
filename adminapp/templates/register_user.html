@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 40px;
+    text-align: center;
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 30px;
+  }
+
+  form {
+    background-color: white;
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  input[type="text"],
+  input[type="email"],
+  textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+  }
+
+  textarea {
+    resize: vertical;
+    height: 80px;
+  }
+
+  button {
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background-color: #218838;
+  }
+</style>
+</head>
+<body>
+    <h2>Register User</h2>
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="username" placeholder="Username"><br>
+  <input type="text" name="gender" placeholder="Gender"><br>
+  <input type="text" name="contact_no" placeholder="Contact No"><br>
+  <input type="email" name="email" placeholder="Email"><br>
+  <input type="text" name="pincode" placeholder="Pincode"><br>
+  <textarea name="address" placeholder="Address"></textarea><br>
+  <button type="submit">Register</button>
+</form>
+</body>
+</html>
